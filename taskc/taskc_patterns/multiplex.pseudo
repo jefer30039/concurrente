@@ -1,0 +1,9 @@
+procedure main()
+  input const skater_count as integer, const room_capacity as integer
+  join_threads(create_threads(skater_count, skater))
+end procedure
+
+procedure skater()
+  // Concurrency-bounded region
+  skate()
+end procedure

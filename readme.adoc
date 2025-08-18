@@ -1,0 +1,370 @@
+= Soluciones iniciales: Programación Paralela y Concurrente
+:experimental:
+:nofooter:
+:source-highlighter: pygments
+:sectnums:
+:stem: latexmath
+:toc:
+:xrefstyle: short
+
+Este repositorio contiene soluciones iniciales para ejemplos y ejercicios del curso CI-0117 "Programación paralela y concurrente" de la Universidad de Costa Rica. Las soluciones están agrupadas en carpetas de acuerdo a la tecnología usada:
+
+. link:pthreads/[Pthreads]: Concurrencia imperativa multi-hilo.
+. link:pthreads/[TaskC]: Concurrencia de tareas (problemas de sincronización) en pseudocódigo.
+. link:pthreads/[OpenMP]: Concurrencia declarativa multi-hilo.
+. link:pthreads/[MPI]: Concurrencia distribuida.
+
+
+[[glossary]]
+== Glosario
+
+[%autowidth.stretch]
+|===
+|# |Concepto |Definición
+
+|1 |Programación serial
+|.
+
+|2 |Programación concurrente
+|.
+
+|3 |Programación paralela
+|.
+
+|4 |Concurrencia de tareas
+|.
+
+|5 |Paralelismo de datos
+|.
+
+|6 |Hilo de ejecución
+|.
+
+|7 |Indeterminismo
+|.
+
+|8 |Memoria privada y compartida
+|.
+
+|9 |Espera activa
+|.
+
+|10 |Condición de carrera
+|.
+
+|11 |Control de concurrencia
+|.
+
+|12 |Seguridad condicional
+|.
+
+|13 |Exclusión mutua
+|.
+
+|14 |Semáforo
+|.
+
+|15 |Barrera
+|.
+
+|16 |Variable de condición
+|.
+
+|17 |Candado de lectura y escritura
+|.
+
+|18 |Descomposición
+|.
+
+|19 |Mapeo
+|.
+
+|20 |Incremento de velocidad (_speedup_)
+|.
+
+|21 |Eficiencia
+|.
+
+|22 |Comunicación punto a punto entre procesos
+|.
+
+|23 |Comunicación colectiva entre procesos
+|.
+
+|24 |Reducción
+|.
+
+|===
+
+
+[[homework]]
+== Tareas
+
+[%autowidth.stretch]
+|===
+|# |Id |Descripción |Conceptos
+
+| |link:homework/id[id]
+|. |.
+|===
+
+
+[[pthreads]]
+== Pthreads
+
+[[pthreads_lesson_examples]]
+=== Ejemplos de clase
+
+[%autowidth.stretch]
+|===
+|# |Identificador |Descripción |Conceptos
+
+|1 |link:pthreads/invert[invert]
+|Invierte números en la entrada estándar. Muestra como crear proyectos con el `Makefile`, y el funcionamiento de un programa serial.
+|Estructura de proyecto. Makefile
+
+|2 |link:pthreads/grandma_lottery[grandma_lottery]
+|Simula con hilos de ejecución a una abuelita y sus dos nietos que salen a comprar lotería.
+|Hilo de ejecución. _Join_
+
+|3 |link:pthreads/team_shot_put[team_shot_put]
+|Simula dos equipos de hilos que compiten en el lanzamiento de bala.
+|Memoria privada
+
+|4 |link:pthreads/create_thread_team[create_thread_team]
+|Mejora el ejemplo de lanzamiento de bala con subrutinas reutilizables para crear y esperar por equipos de hilos.
+|Memoria privada. Memoria compartida. Equipo de hilos.
+
+|5 |link:pthreads/delayed_busy_wait[delayed_busy_wait]
+|Comparación de esperas activas con retrasos.
+|Espera activa
+
+|6 |link:pthreads/building_tasks[building_tasks]
+|Controlar la ejecución de tareas concurrentes que dependen de otras.
+|Grafo de tareas. Semáforo
+
+// TODO(jhc): Complete solution. Convert to initial code
+|7 |link:pthreads/hello_order_sem[hello_order_sem]
+|Hacer que un equipo de hilos de ejecución saluden en orden usando semáforos. |Colecciones de semáforos.
+
+// TODO(jhc): Complete solution. Convert to initial code
+|8 |link:pthreads/hello_order_cond_safe[hello_order_cond_safe]
+|Un equipo de hilos de ejecución almacenan los saludos en un arreglo, que el hilo principal imprimirá en orden. |Seguridad condicional (_conditionally safety_).
+
+|9 |link:pthreads/mist_cond_var[mist_cond_var]
+|Rastrear la memoria y concurrencia de un código y descifrar su propósito. |Rastreo de procesamiento. Variable de condición.
+
+|10 |link:pthreads/reentrant_rand[reentrant_rand]
+|Hacer que un código sea tanto reentrante como _thread-safe_. |Reentrante (_reentrancy_). _Thread safety_.
+
+|11 |link:pthreads/readers_writers[readers_writers]
+|Permitir que varios hilos de ejecución puedan leer memoria compartida, pero sólo uno escribir a la vez. |Candados de lectura y escritura. Inanición (_starvation_).
+|===
+
+
+[[pthreads_commented_examples]]
+=== Ejemplos comentados
+
+[%autowidth.stretch]
+|===
+|# |Identificador |Descripción |Conceptos
+
+| |link:pthreads/id[id]
+|. |.
+|===
+
+
+[[pthreads_exercises]]
+=== Ejercicios
+
+[%autowidth.stretch]
+|===
+|# |Identificador |Descripción |Conceptos
+
+| |link:pthreads/id[id]
+|. |.
+|===
+
+
+
+[[taskc]]
+== Concurrencia de tareas
+
+[[taskc_lesson_examples]]
+=== Ejemplos de clase
+
+[%autowidth.stretch]
+|===
+|# |Identificador |Descripción |Conceptos
+
+|1 |link:taskc/network_simul_packet_loss[network_simul_packet_loss]
+|Simula una red con pérdida de paquetes |Patrón productor-consumidor
+
+|6 |link:taskc/taskc_patterns[taskc_patterns]
+|Patrones básicos de concurrencia de tareas
+|Aviso (_signaling_). Encuentro (rendezvous). Barrera (_barrier_). Mutex.  Multiplex.
+
+|7 |link:taskc/relay_race[relay_race]
+|Simula una carrera de relevos entre equipos de procesos. |Barrera. Semáforo. Exclusión mutua.
+
+|8 |link:taskc/build_h2o[build_h2o]
+|Simula la construcción de moléculas de agua con hilos de ejecución. |Barrera. Multiplex.
+
+|9 |link:taskc/dining_philosophers[dining_philosophers]
+|Permitir que filósofos piensen y coman eternamente. |Bloqueo mutuo (_deadlock_).
+
+|10 |link:taskc/dancing_pairs[dancing_pairs]
+|Permitir que varios hilos de ejecución bailen en parejas. |Barreras. Mutex. Multiplex. Semáforo.
+|===
+
+
+[[taskc_commented_examples]]
+=== Ejemplos comentados
+
+[%autowidth.stretch]
+|===
+|# |Identificador |Descripción |Conceptos
+
+| |link:taskc/id[id]
+|. |.
+|===
+
+
+[[taskc_exercises]]
+=== Ejercicios
+
+[%autowidth.stretch]
+|===
+|# |Identificador |Descripción |Conceptos
+
+| |link:taskc/id[id]
+|. |.
+|===
+
+
+
+[[omp]]
+== OpenMP
+
+[[omp_lesson_examples]]
+=== Ejemplos de clase
+
+[%autowidth.stretch]
+|===
+|# |Identificador |Descripción |Conceptos
+
+|1 |link:omp/omp_team[omp_team]
+|Hacer que un equipo de hilos salude
+|Equipo de hilos. Región paralela. Región crítica. Memoria privada. Memoria compartida.
+
+|2 |link:omp/omp_for[omp_for]
+|Repartir iteraciones de un ciclo entre hilos de ejecución
+|Mapeo (_scheduling_) estático por bloque, cíclico, dinámico y guiado.
+
+|3 |link:omp/omp_several_for_stages[omp_several_for_stages]
+|Reutilizar hilos entre varios ciclos por contador.
+|Barreras implícitas. `omp single`.
+
+|4 |link:omp/omp_stats[omp_stats]
+|Paralelizar el cálculo de algunos estadísticos: mínimo, máximo, promedio, desviación estándar, y mediana |Reducción. Variables atómicas.
+
+|5 |link:omp/omp_mergesort[omp_mergesort]
+|Paralelizar el algoritmo de ordenamiento por mezcla |Tareas. Grupos de tareas. Optimización.
+|===
+
+
+[[omp_commented_examples]]
+=== Ejemplos comentados
+
+[%autowidth.stretch]
+|===
+|# |Identificador |Descripción |Conceptos
+
+| |link:omp/id[id]
+|. |.
+|===
+
+
+[[omp_exercises]]
+=== Ejercicios
+
+[%autowidth.stretch]
+|===
+|# |Identificador |Descripción |Conceptos
+
+| |link:omp/id[id]
+|. |.
+|===
+
+
+
+[[mpi]]
+== MPI
+
+[[mpi_lesson_examples]]
+=== Ejemplos de clase
+
+[%autowidth.stretch]
+|===
+|# |Identificador |Descripción |Conceptos
+
+|1 |link:mpi/mpi_hello[mpi_hello]
+|Crear un equipo de procesos que saluden |Equipo de procesos (_world_). Número de proceso (_rank_). Clúster. Cola de procesos.
+
+|2 |link:mpi/mpi_wrapper[mpi_wrapper]
+|Simplificar el uso de MPI en C++ con varios paradigmas de programación.
+|Bitácoras. Manejo de errores distribuidos.
+
+|3 |link:mpi/mpi_hybrid_distr_arg[mpi_hybrid_distr_arg]
+|Repartir un rango entre procesos e hilos dentro de los procesos |Mapeo por bloque.
+
+|4 |link:mpi/mpi_send_recv_ord_sem[mpi_send_recv_ord_sem]
+|Hacer que los procesos saluden en orden usando el paso de mensajes para simular semáforos. |Paso de mensajes. Comunicación punto a punto. _Send_. _Receive_.
+
+|5 |link:mpi/mpi_send_recv_ord_itm[mpi_send_recv_ord_itm]
+|Hacer que los procesos saluden en orden concentrando los mensajes en un proceso intermediario, simulando seguridad condicional. |Comunicación punto a punto con arreglos.
+
+|6 |link:mpi/mpi_send_recv_urd[mpi_send_recv_urd]
+|Hacer que el proceso intermediario imprima los saludos en el orden que los recibió. |Indeterminismo distribuido. Colas de mensajes.
+
+|7 |link:mpi/mpi_ping_pong[mpi_ping_pong]
+|Hacer que dos procesos intercalen mensajes indefinidamente. |Bloqueo mutuo distribuido.
+
+|8 |link:mpi/mpi_relay_race[mpi_relay_race]
+|Simular la carrera de relevos con procesos. Centralizar en un proceso para simular exclusión mutua. |Barrera. Exclusión mutua centralizada. Tiempo de pared distribuido.
+
+|9 |link:mpi/mpi_lucky_number_reduce[mpi_lucky_number_reduce]
+|Los procesos escogen su número de la suerte, y reportan estadísticos de esos números al proceso 0. |Reducciones distribuidas.
+
+|10 |link:mpi/mpi_lucky_number_who[mpi_lucky_number_who]
+|Los procesos escogen su número de la suerte, reducen los estadísticos que tal forma que todos los procesos los conozcan y puedan comparar sus números contra los estadísticos. |_allreduce_.
+|===
+
+
+[[mpi_commented_examples]]
+=== Ejemplos comentados
+
+[%autowidth.stretch]
+|===
+|# |Identificador |Descripción |Conceptos
+
+| |link:mpi/id[id]
+|. |.
+|===
+
+
+[[mpi_exercises]]
+=== Ejercicios
+
+[%autowidth.stretch]
+|===
+|# |Identificador |Descripción |Conceptos
+
+| |link:mpi/id[id]
+|. |.
+|===
+
+
+---
+Jeisson Hidalgo-Céspedes +
+Profesor del curso

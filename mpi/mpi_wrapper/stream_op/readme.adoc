@@ -1,0 +1,15 @@
+= Operadores de flujo con MPI
+:experimental:
+:nofooter:
+:source-highlighter: pygments
+:stem:
+:toc:
+:xrefstyle: short
+
+Permita enviar varios mensajes en secuencia a otro proceso con el operador de flujo `<<` y recibir varios mensajes en secuencia de otro proceso con el operador `>>`. Para indicar el número de proceso use el operador corchetes `[]`. Por ejemplo, en el siguiente código todos los procesos envían un saludo al proceso 0 compuesto de un texto y un número. Por su parte, el proceso 0 recibe el texto y el número de todos los demás procesos y los imprime en la salida estándar.
+
+
+[source,c++,linenums]
+----
+include::main.cpp[]
+----

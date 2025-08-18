@@ -1,0 +1,16 @@
+= Lectores y escritores
+:experimental:
+:nofooter:
+:source-highlighter: pygments
+:sectnums:
+:stem: latexmath
+:toc:
+:xrefstyle: short
+
+Permita que varios lectores puedan leer de un medio común, pero sólo un escritor puede modificarlo a la vez. Por cada letra `R` que se lea de la entrada estándar se crea un hilo lector (`reader`), y por cada `W` que se lea de la entrada estándar se crea un hilo escritor (`writer`). Varios hilos pueden invocar la función `read()` al mismo tiempo, pero sólo un único hilo puede invocar `write()` a la vez. Esta puede considerarse una _exlusión mutua categórica_ (_categorical mutual exclusion_) porque permite paralelismo de una categoría de hilos, pero excluye los de otra.
+
+[source,c,linenums]
+----
+include::design/readers_writers.pseudo[]
+----
+

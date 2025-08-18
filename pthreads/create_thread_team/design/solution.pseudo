@@ -1,0 +1,17 @@
+procedure main(argc, argv[])
+  shared const thread_count := integer(argv[1])
+  // Create a thread team for doing the greeting task
+  mutable thread_team := array(thread_count, thread)
+  for thread_number := 0 to thread_count do
+    thread_team[thread_number] := create_thread(greet, thread_number, thread_count)
+  end for
+  print "Hello from main thread"
+  // Wait until the thread team finishes
+  for thread_number := 0 to thread_count do
+    join_thread(thread_team[thread_number])
+  end for
+end procedure
+
+procedure greet(thread_number, thread_count)
+  print "Hello from secondary thread {thread_number} of {thread_count}"
+end procedure
