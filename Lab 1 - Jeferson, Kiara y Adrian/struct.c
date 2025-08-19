@@ -12,7 +12,6 @@ void func_hilo(){
 
 typedef struct PthreadD{
 	int ID;
-
 };
 
 int main(){
