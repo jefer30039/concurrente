@@ -19,6 +19,11 @@ int main(){
     int array[4];
     pthread_t productores[4];
     pthread_t consumidores[4];
+    pthread_mutex_t mutex;
+    pthread_cond_t condVar;
+
+    pthread_mutex_init(&mutex, NULL);
+    pthread_cond_init(&condVar, NULL);
 
     //cada hilo productor agrega un valor al array
     for(int i=0; i<4; i++){
@@ -26,7 +31,7 @@ int main(){
     }
     for(int i=0; i<4; i++){
         pthread_join(productores[i], NULL);
-        printf("Valor producido: %d\n", array[i]);;
+        printf("Valor producido: %d\n", array[i]);
     }
 
     //cada hilo consumidor imprime y borra un valor en el array
