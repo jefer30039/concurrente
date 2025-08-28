@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <pthread.h>
-#include <bits/pthreadtypes.h>
+#include <unistd.h>
 
 #define MAX_READERS 5
 #define ARRAY_SIZE 10
