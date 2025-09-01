@@ -34,6 +34,10 @@ int main(){
         sem_post(&semaforo);
     }
 
+	for (int i=0; i<4; i++){
+        pthread_join(productores[i], NULL);
+    }
+
     //cada hilo consumidor imprime y borra un valor en el array
     for(int i=0; i<4; i++){
         sem_wait(&semaforo);
