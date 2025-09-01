@@ -49,6 +49,7 @@ void* writer(void* arg) {
         }
         printf("Escritor modificando array...\n");
         for (int i = 0; i < ARRAY_SIZE; i++) {
+			srand(time(NULL) ^ pthread_self());
             shared_data->arr[i] = rand() % 10;
         }
         pthread_rwlock_unlock(&shared_data->rwlock);

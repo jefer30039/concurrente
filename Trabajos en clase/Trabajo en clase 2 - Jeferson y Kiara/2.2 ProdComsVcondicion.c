@@ -5,6 +5,7 @@
 
 void* productor(void* arg){
     int* item = (int*) arg;
+	srand(time(NULL) ^ pthread_self());
     *item = rand() % 100;
     return NULL;
 }
