@@ -41,6 +41,7 @@ void* reader(void* arg) {
 // Función para escritores
 void* writer(void* arg) {
     shared_data_t* shared_data = (shared_data_t*) arg;
+	srand(time(NULL) ^ pthread_self());
     while (1) {
         pthread_rwlock_wrlock(&shared_data->rwlock);
         if (shared_data->sum_count >= 10) {
@@ -49,7 +50,6 @@ void* writer(void* arg) {
         }
         printf("Escritor modificando array...\n");
         for (int i = 0; i < ARRAY_SIZE; i++) {
-			srand(time(NULL) ^ pthread_self());
             shared_data->arr[i] = rand() % 10;
         }
         pthread_rwlock_unlock(&shared_data->rwlock);
