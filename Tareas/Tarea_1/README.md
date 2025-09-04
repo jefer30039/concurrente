@@ -1,4 +1,4 @@
-**Airport Check-In Simulation**
+# Airport Check-In Simulation
 
 **Integrantes:**
 
