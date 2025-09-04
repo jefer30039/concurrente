@@ -50,5 +50,5 @@ Correr el programa:
 
 ## Resultados
 
-El programa evidencia una mejora significativa en los tiempos de ejecución al incrementar el número de counters. Este efecto es particularmente notable mientras el número de counters aumenta hasta igualar la cantidad de núcleos disponibles en el procesador. A partir de este punto, el incremento adicional de counters produce únicamente mejoras marginales en el rendimiento.
+El programa evidencia una mejora significativa en los tiempos de ejecución al incrementar el número de counters. Este efecto es particularmente notable mientras el número de counters aumenta hasta igualar la cantidad de núcleos disponibles en el procesador. A partir de este punto, el incremento adicional de counters produce únicamente mejoras menores en el rendimiento.
 
