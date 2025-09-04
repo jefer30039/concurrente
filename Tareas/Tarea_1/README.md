@@ -1,12 +1,16 @@
-Integrantes: 
+**Airport Check-In Simulation**
+
+**Integrantes:**
+
 Adrián Arias Vargas - C30749
+
 Jeferson Marín - C24549
 
 **Diseño**
 
 El programa trabaja con 2 mutex y una variable de condición. Un mútex es para controlar el acceso de los counters a la cola y el otro mutex y la variable se utilizan para proteger la cola. Además la estructura de cola circular permite respetar el FIFO.
 
-![]()
+![](https://git.ucr.ac.cr/JEFERSON.MARIN/concurrente/-/blob/main/Tareas/Tarea_1/Diagrama.jpg)
 
 **Parametros**
 
