@@ -17,11 +17,17 @@ int main(){
     
     double tdata = omp_get_wtime();
 
-    #pragma omp parallel for reduction(+:sum) private(x)
+    //sección paralela
+    #pragma omp parallel
     for(i=0; i<num_steps; i++){
         x = (i+0.5)*step;
-        sum = sum + 4.0/(1.0 + x*x);
-    }
+
+        //sección crítica
+        #pragma omp critical
+        {
+            sum = sum + 4.0/(1.0 + x*x);
+        }
+    } //termina sección paralela
     
     pi = step*sum;
     tdata = omp_get_wtime()-tdata;
