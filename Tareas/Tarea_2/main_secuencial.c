@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <time.h>
+#include <omp.h>
 
 #define N 100
 #define NUM_STEPS 1000
@@ -11,11 +11,8 @@
 double* allocate_3d_array ();
 void check_allocation (double *arr);
 
-// Retorna tiempo en segundos de un reloj monotónico de alta resolución
-static inline double now_seconds() {
-    struct timespec ts;
-    clock_gettime(CLOCK_MONOTONIC, &ts);
-    return (double)ts.tv_sec + (double)ts.tv_nsec * 1e-9;
+double now_seconds() {
+    return omp_get_wtime();
 }
 
 /**
