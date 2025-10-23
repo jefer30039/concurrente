@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <omp.h>
+#include <time.h>
 
 #define N 100
 #define NUM_STEPS 1000
@@ -10,6 +10,13 @@
 
 double* allocate_3d_array ();
 void check_allocation (double *arr);
+
+// Retorna tiempo en segundos de un reloj monotónico de alta resolución
+static inline double now_seconds() {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (double)ts.tv_sec + (double)ts.tv_nsec * 1e-9;
+}
 
 /**
  * @brief Asigna memoria dinamca para arreglo 3D (N x N x N)
@@ -167,9 +174,13 @@ void write_vtk_structured_points(double* array, const char* filename) {
  * @brief Funcion principal
  */
 int main() {
+
+    printf("Allocating arrays...\n");
+
     double* array_old = allocate_3d_array();
     double* array_new = allocate_3d_array();
 
+    double t0 = now_seconds();
     initialize(array_old);
 
     for (int step = 0; step < NUM_STEPS; step++) {
@@ -177,11 +188,19 @@ int main() {
         copy_array(array_new, array_old);
     }
 
+    double t1 = now_seconds();
+    double elapsed = t1 - t0;
+    printf("Compute done in %.3f s (secuencial).\n", elapsed);
+
+    printf("Writing output files...\n"); 
+
     write_data_for_paraview(array_old, "heat_output.csv");
     write_vtk_structured_points(array_old, "heat_output.vtk");
 
     free_array(array_old);
     free_array(array_new);
+
+    printf("Done.\n");
 
     return 0;
 }
