@@ -1,6 +1,7 @@
+#define _POSIX_C_SOURCE 199309L
 #include <stdio.h>
 #include <stdlib.h>
-#include <omp.h>
+#include <time.h>
 
 #define N 100
 #define NUM_STEPS 1000
@@ -11,8 +12,10 @@
 double* allocate_3d_array ();
 void check_allocation (double *arr);
 
-double now_seconds() {
-    return omp_get_wtime();
+static inline double now_seconds() {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (double)ts.tv_sec + (double)ts.tv_nsec * 1e-9;
 }
 
 /**
